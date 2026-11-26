@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebHub - All in One</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 38px;
+    color: #60a5fa;
+}
+
+header p {
+    margin-top: 10px;
+    color: #cbd5e1;
+}
+
+.search-box {
+    max-width: 600px;
+    margin: 20px auto 35px;
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+button {
+    padding: 15px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+h2 {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.websites {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 18px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px 10px;
+    text-align: center;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #334155;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: #334155;
+}
+
+.card .emoji {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 16px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 45px;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌐 WebHub</h1>
+    <p>All Your Favourite Websites in One Place</p>
+</header>
+
+<div class="search-box">
+    <input
+        type="text"
+        id="search"
+        placeholder="Search website or enter URL..."
+        onkeydown="if(event.key === 'Enter') openWebsite()"
+    >
+    <button onclick="openWebsite()">Go</button>
+</div>
+
+<h2>Popular Websites</h2>
+
+<div class="websites" id="websites"></div>
+
+<footer>
+    <p>© 2026 WebHub | One Hub, Multiple Websites</p>
+</footer>
+
+<script>
+
+const sites = [
+    {name:"Google", emoji:"🔍", url:"https://www.google.com"},
+    {name:"YouTube", emoji:"▶️", url:"https://www.youtube.com"},
+    {name:"Instagram", emoji:"📸", url:"https://www.instagram.com"},
+    {name:"GitHub", emoji:"💻", url:"https://github.com"},
+    {name:"Gmail", emoji:"📧", url:"https://mail.google.com"},
+    {name:"ChatGPT", emoji:"🤖", url:"https://chatgpt.com"},
+    {name:"LinkedIn", emoji:"💼", url:"https://www.linkedin.com"},
+    {name:"Facebook", emoji:"👥", url:"https://www.facebook.com"},
+    {name:"WhatsApp", emoji:"💬", url:"https://web.whatsapp.com"},
+    {name:"X Twitter", emoji:"🐦", url:"https://x.com"},
+    {name:"Canva", emoji:"🎨", url:"https://www.canva.com"},
+    {name:"Google Drive", emoji:"📁", url:"https://drive.google.com"},
+    {name:"Classroom", emoji:"📚", url:"https://classroom.google.com"},
+    {name:"Spotify", emoji:"🎵", url:"https://open.spotify.com"},
+    {name:"Amazon", emoji:"🛒", url:"https://www.amazon.in"}
+];
+
+const container = document.getElementById("websites");
+
+function displaySites(list) {
+    container.innerHTML = "";
+
+    list.forEach(site => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.textContent = site.emoji;
+
+        const name = document.createElement("h3");
+        name.textContent = site.name;
+
+        card.append(emoji, name);
+        card.onclick = () => window.open(site.url, "_blank");
+
+        container.appendChild(card);
+    });
+}
+
+function openWebsite() {
+    let value = document.getElementById("search").value.trim();
+
+    if (!value) {
+        alert("Please enter a website name or URL!");
+        return;
+    }
+
+    const site = sites.find(s =>
+        s.name.toLowerCase() === value.toLowerCase()
+    );
+
+    if (site) {
+        window.open(site.url, "_blank");
+        return;
+    }
+
+    let url = value;
+
+    if (!/^https?:\/\//i.test(url)) {
+        url = "https://" + url;
+    }
+
+    try {
+        const parsed = new URL(url);
+
+        if (!parsed.hostname.includes(".")) {
+            throw new Error("Invalid URL");
+        }
+
+        window.open(parsed.href, "_blank");
+    } catch {
+        alert("Please enter a valid website URL!");
+    }
+}
+
+displaySites(sites);
+
+</script>
+
+</body>
+</html>
